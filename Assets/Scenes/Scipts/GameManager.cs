@@ -6,8 +6,11 @@ using System.Diagnostics;
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private Button moneyButton;
+    [SerializeField] private TMP_Text moneyButtonText;
     [SerializeField] private Button upgradeButton; 
     [SerializeField] private TMP_Text moneyText;
+    [SerializeField] private TMP_Text upgradeButtonText;
+    [SerializeField] private TMP_Text upgradeCostText;
 
     private int money = 0;
     private int moneyPerClick = 1;
@@ -31,6 +34,7 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         upgradeButton.interactable  = CheckCanAffordUpgrade();
+        moneyText.text = $"${money}";
     }
 
     private bool CheckCanAffordUpgrade()
@@ -40,16 +44,19 @@ public class GameManager : MonoBehaviour
 
     public void ClickMoneyButton()
     {
-        Debug.Log("Money button clicked");
+        UnityEngine.Debug.Log("Money button clicked");
         money += moneyPerClick;
         moneyText.text = $"${money}";
     }
 
     public void ClickUpgradeButton()
     {
-        Debug.Log("Upgrade button clicked");
+        UnityEngine.Debug.Log("Upgrade button clicked");
         moneyPerClick += 1;
         money -= upgradeCost;
-        upgradeCost *= 2;
+        upgradeCost = (int)Mathf.Floor((float)(upgradeCost * 1.5));
+
+        upgradeCostText.text = $"Cost: ${upgradeCost}";
+        moneyButtonText.text = $"Get Money (+${moneyPerClick})";
     }
 }
